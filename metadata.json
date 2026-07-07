@@ -1,0 +1,6 @@
+{
+  "name": "ABDM Middleware & Management Platform",
+  "description": "A standalone ABDM middleware and management platform that connects with HMS, CMS, LIS, RIS, and EMR/EHR systems for ABHA, HFR, HPR, Care Contexts, Consent management, FHIR mapping, and developer sandboxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

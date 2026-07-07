@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom styles for high-fidelity feel */
+.sidebar-sand-gradient {
+  background: linear-gradient(155deg, #f7f1eb 0%, #eddcd0 35%, #dfc4b4 70%, #cfa38f 100%);
+  background-size: 200% 200%;
+  animation: sandWave 15s ease infinite;
+}
+
+@keyframes sandWave {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+.bg-lavender-velvet {
+  background: radial-gradient(circle at center, #8a5ad6 0%, #6332ad 40%, #40187a 75%, #250950 100%);
+  background-size: cover;
+  position: relative;
+}
+
+.bg-lavender-velvet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.bg-mint-fresh {
+  background: radial-gradient(circle at center, #bcefe2 0%, #a2e5d6 30%, #7bcabc 70%, #4a9e90 100%);
+  background-size: cover;
+  position: relative;
+}
+
+.bg-mint-fresh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.bg-sand-warm {
+  background: radial-gradient(circle at center, #fbf4eb 0%, #ebd7bf 35%, #cca380 75%, #a37c59 100%);
+  background-size: cover;
+  position: relative;
+}
+
+.bg-sand-warm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.card-teal-gradient {
+  background: radial-gradient(circle at top right, #1fa3a0 0%, #005a5e 35%, #002e30 75%, #001719 100%);
+  border-color: rgba(31, 163, 160, 0.25) !important;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+/* Beautiful vibrant magenta/pink-purple vignette gradient from Image 2 */
+.header-magenta-gradient {
+  background: radial-gradient(circle at center, #ff007f 0%, #d10068 35%, #80003f 75%, #300018 100%);
+  background-size: cover;
+  box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.75);
+  position: relative;
+}
+
+.header-magenta-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), 
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Custom themed styles for slate cards matching the three page gradients */
+
+/* --- 1. SPOTLIGHT WHITE/GREY GRADIENT (theme-lavender) --- */
+.theme-lavender [class*="bg-slate-9"] {
+  background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 40%, #e2e8f0 75%, #cbd5e1 100%) !important;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.05), 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  position: relative;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+.theme-lavender .bg-slate-900\/50,
+.theme-lavender .bg-slate-900\/80 {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.8) 40%, rgba(226, 232, 240, 0.85) 75%, rgba(203, 213, 225, 0.9) 100%) !important;
+}
+.theme-lavender .bg-slate-950,
+.theme-lavender .bg-slate-950\/40,
+.theme-lavender .bg-slate-950\/60 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+.theme-lavender .border-slate-800,
+.theme-lavender .border-slate-800\/80,
+.theme-lavender .border-slate-800\/50,
+.theme-lavender .border-slate-800\/60,
+.theme-lavender .border-slate-800\/40,
+.theme-lavender .border-slate-700 {
+  border-color: rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Color overrides for dark text on spotlight background */
+.theme-lavender [class*="bg-slate-9"],
+.theme-lavender [class*="bg-slate-9"] h1,
+.theme-lavender [class*="bg-slate-9"] h2,
+.theme-lavender [class*="bg-slate-9"] h3,
+.theme-lavender [class*="bg-slate-9"] h4,
+.theme-lavender [class*="bg-slate-9"] p,
+.theme-lavender [class*="bg-slate-9"] span,
+.theme-lavender [class*="bg-slate-9"] label,
+.theme-lavender [class*="bg-slate-9"] div,
+.theme-lavender [class*="bg-slate-9"] th,
+.theme-lavender [class*="bg-slate-9"] td,
+.theme-lavender [class*="bg-slate-9"] li,
+.theme-lavender [class*="bg-slate-9"] input,
+.theme-lavender [class*="bg-slate-9"] select,
+.theme-lavender [class*="bg-slate-9"] textarea {
+  color: #0f172a !important; /* slate-900 */
+}
+
+/* Light text helpers override to be dark/sharp in theme-lavender */
+.theme-lavender [class*="bg-slate-9"] .text-slate-100,
+.theme-lavender [class*="bg-slate-9"] .text-slate-200,
+.theme-lavender [class*="bg-slate-9"] .text-slate-300,
+.theme-lavender [class*="bg-slate-9"] .text-white {
+  color: #1e293b !important; /* slate-800 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-slate-400,
+.theme-lavender [class*="bg-slate-9"] .text-slate-500,
+.theme-lavender [class*="bg-slate-9"] .text-zinc-400,
+.theme-lavender [class*="bg-slate-9"] .text-rose-100,
+.theme-lavender [class*="bg-slate-9"] .text-rose-200 {
+  color: #334155 !important; /* slate-700 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-slate-400\/70,
+.theme-lavender [class*="bg-slate-9"] .text-slate-500\/70 {
+  color: #475569 !important; /* slate-600 */
+}
+
+/* Color status classes overridden for high visibility on light lavender cards */
+.theme-lavender [class*="bg-slate-9"] .text-emerald-400,
+.theme-lavender [class*="bg-slate-9"] .text-emerald-500 {
+  color: #15803d !important; /* emerald-700 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-blue-400,
+.theme-lavender [class*="bg-slate-9"] .text-blue-500 {
+  color: #1d4ed8 !important; /* blue-700 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-teal-400,
+.theme-lavender [class*="bg-slate-9"] .text-teal-500 {
+  color: #0f766e !important; /* teal-700 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-purple-400,
+.theme-lavender [class*="bg-slate-9"] .text-purple-500 {
+  color: #7e22ce !important; /* purple-700 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-red-400,
+.theme-lavender [class*="bg-slate-9"] .text-red-500 {
+  color: #b91c1c !important; /* red-700 */
+}
+.theme-lavender [class*="bg-slate-9"] .text-amber-400,
+.theme-lavender [class*="bg-slate-9"] .text-amber-500 {
+  color: #b45309 !important; /* amber-700 */
+}
+
+.theme-lavender [class*="bg-slate-9"] input,
+.theme-lavender [class*="bg-slate-9"] select,
+.theme-lavender [class*="bg-slate-9"] textarea {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+.theme-lavender [class*="bg-slate-9"] input::placeholder,
+.theme-lavender [class*="bg-slate-9"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+
+/* --- 2. DEEP RED PLASTER VIGNETTE GRADIENT (theme-mint) --- */
+.theme-mint [class*="bg-slate-9"] {
+  background: radial-gradient(circle at center, #bf1215 0%, #880811 35%, #4c0508 75%, #180001 100%) !important;
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.8), 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+  position: relative;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+}
+.theme-mint .bg-slate-900\/50,
+.theme-mint .bg-slate-900\/80 {
+  background: radial-gradient(circle at center, rgba(191, 18, 21, 0.7) 0%, rgba(136, 8, 17, 0.75) 35%, rgba(76, 5, 8, 0.8) 75%, rgba(24, 0, 1, 0.85) 100%) !important;
+}
+.theme-mint .bg-slate-950,
+.theme-mint .bg-slate-950\/40,
+.theme-mint .bg-slate-950\/60 {
+  background: rgba(20, 2, 4, 0.75) !important;
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+.theme-mint .border-slate-800,
+.theme-mint .border-slate-800\/80,
+.theme-mint .border-slate-800\/50,
+.theme-mint .border-slate-800\/60,
+.theme-mint .border-slate-800\/40,
+.theme-mint .border-slate-700 {
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+/* Color overrides for high-contrast light rose/white on deep red background */
+.theme-mint [class*="bg-slate-9"],
+.theme-mint [class*="bg-slate-9"] h1,
+.theme-mint [class*="bg-slate-9"] h2,
+.theme-mint [class*="bg-slate-9"] h3,
+.theme-mint [class*="bg-slate-9"] h4,
+.theme-mint [class*="bg-slate-9"] p,
+.theme-mint [class*="bg-slate-9"] span,
+.theme-mint [class*="bg-slate-9"] label,
+.theme-mint [class*="bg-slate-9"] div,
+.theme-mint [class*="bg-slate-9"] th,
+.theme-mint [class*="bg-slate-9"] td,
+.theme-mint [class*="bg-slate-9"] li,
+.theme-mint [class*="bg-slate-9"] input,
+.theme-mint [class*="bg-slate-9"] select,
+.theme-mint [class*="bg-slate-9"] textarea {
+  color: #fff1f2 !important; /* rose-50 */
+}
+
+/* Light text helpers override */
+.theme-mint [class*="bg-slate-9"] .text-slate-100,
+.theme-mint [class*="bg-slate-9"] .text-slate-200,
+.theme-mint [class*="bg-slate-9"] .text-slate-300,
+.theme-mint [class*="bg-slate-9"] .text-white {
+  color: #ffffff !important;
+}
+.theme-mint [class*="bg-slate-9"] .text-slate-400,
+.theme-mint [class*="bg-slate-9"] .text-slate-500,
+.theme-mint [class*="bg-slate-9"] .text-zinc-400 {
+  color: #fecdd3 !important; /* rose-200 */
+}
+
+/* Status colors made highly luminous and readable on dark red */
+.theme-mint [class*="bg-slate-9"] .text-emerald-400,
+.theme-mint [class*="bg-slate-9"] .text-emerald-500 {
+  color: #34d399 !important; /* emerald-400 */
+}
+.theme-mint [class*="bg-slate-9"] .text-blue-400,
+.theme-mint [class*="bg-slate-9"] .text-blue-500 {
+  color: #93c5fd !important; /* blue-300 */
+}
+.theme-mint [class*="bg-slate-9"] .text-teal-400,
+.theme-mint [class*="bg-slate-9"] .text-teal-500 {
+  color: #5eead4 !important; /* teal-300 */
+}
+.theme-mint [class*="bg-slate-9"] .text-purple-400,
+.theme-mint [class*="bg-slate-9"] .text-purple-500 {
+  color: #f472b6 !important; /* pink-400 */
+}
+.theme-mint [class*="bg-slate-9"] .text-red-400,
+.theme-mint [class*="bg-slate-9"] .text-red-500 {
+  color: #fda4af !important; /* rose-300 */
+}
+.theme-mint [class*="bg-slate-9"] .text-amber-400,
+.theme-mint [class*="bg-slate-9"] .text-amber-500 {
+  color: #fcd34d !important; /* amber-300 */
+}
+
+.theme-mint [class*="bg-slate-9"] input,
+.theme-mint [class*="bg-slate-9"] select,
+.theme-mint [class*="bg-slate-9"] textarea {
+  background-color: rgba(24, 0, 1, 0.6) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  color: #fff1f2 !important;
+}
+.theme-mint [class*="bg-slate-9"] input::placeholder,
+.theme-mint [class*="bg-slate-9"] textarea::placeholder {
+  color: rgba(254, 205, 211, 0.5) !important;
+}
+
+
+/* --- 3. FLOWING LIGHT SAND/CREAM WAVY GRADIENT (theme-sand) --- */
+.theme-sand [class*="bg-slate-9"] {
+  background: radial-gradient(circle at center, #fefbf6 0%, #faf3e8 35%, #f3e5d3 75%, #e8d4be 100%) !important;
+  box-shadow: inset 0 0 25px rgba(139, 92, 26, 0.05), 0 10px 25px -5px rgba(139, 92, 26, 0.1) !important;
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(180, 83, 9, 0.15) !important;
+}
+.theme-sand [class*="bg-slate-9"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23faf3e8' fill-opacity='0.6' d='M0,160L48,176C96,192,192,224,288,224C384,224,480,192,576,160C672,128,768,96,864,112C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") !important;
+  background-size: cover;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+.theme-sand .bg-slate-900\/50,
+.theme-sand .bg-slate-900\/80 {
+  background: radial-gradient(circle at center, rgba(254, 251, 246, 0.8) 0%, rgba(250, 243, 232, 0.8) 35%, rgba(243, 229, 211, 0.85) 75%, rgba(232, 212, 190, 0.9) 100%) !important;
+}
+.theme-sand .bg-slate-950,
+.theme-sand .bg-slate-950\/40,
+.theme-sand .bg-slate-950\/60 {
+  background: rgba(253, 251, 247, 0.9) !important;
+  border-color: rgba(180, 83, 9, 0.15) !important;
+}
+.theme-sand .border-slate-800,
+.theme-sand .border-slate-800\/80,
+.theme-sand .border-slate-800\/50,
+.theme-sand .border-slate-800\/60,
+.theme-sand .border-slate-800\/40,
+.theme-sand .border-slate-700 {
+  border-color: rgba(180, 83, 9, 0.15) !important;
+}
+
+/* Color overrides for deep brown on warm cream background */
+.theme-sand [class*="bg-slate-9"],
+.theme-sand [class*="bg-slate-9"] h1,
+.theme-sand [class*="bg-slate-9"] h2,
+.theme-sand [class*="bg-slate-9"] h3,
+.theme-sand [class*="bg-slate-9"] h4,
+.theme-sand [class*="bg-slate-9"] p,
+.theme-sand [class*="bg-slate-9"] span,
+.theme-sand [class*="bg-slate-9"] label,
+.theme-sand [class*="bg-slate-9"] div,
+.theme-sand [class*="bg-slate-9"] th,
+.theme-sand [class*="bg-slate-9"] td,
+.theme-sand [class*="bg-slate-9"] li,
+.theme-sand [class*="bg-slate-9"] input,
+.theme-sand [class*="bg-slate-9"] select,
+.theme-sand [class*="bg-slate-9"] textarea {
+  color: #451a03 !important; /* amber-950 */
+  position: relative;
+  z-index: 10;
+}
+
+/* Light text helpers override */
+.theme-sand [class*="bg-slate-9"] .text-slate-100,
+.theme-sand [class*="bg-slate-9"] .text-slate-200,
+.theme-sand [class*="bg-slate-9"] .text-slate-300,
+.theme-sand [class*="bg-slate-9"] .text-white {
+  color: #78350f !important; /* amber-900 */
+}
+.theme-sand [class*="bg-slate-9"] .text-slate-400,
+.theme-sand [class*="bg-slate-9"] .text-slate-500,
+.theme-sand [class*="bg-slate-9"] .text-zinc-400 {
+  color: #b45309 !important; /* amber-700 */
+}
+
+/* Status colors in theme-sand adjusted for supreme contrast and harmony */
+.theme-sand [class*="bg-slate-9"] .text-emerald-400,
+.theme-sand [class*="bg-slate-9"] .text-emerald-500 {
+  color: #166534 !important; /* emerald-800 */
+}
+.theme-sand [class*="bg-slate-9"] .text-blue-400,
+.theme-sand [class*="bg-slate-9"] .text-blue-500 {
+  color: #1e40af !important; /* blue-800 */
+}
+.theme-sand [class*="bg-slate-9"] .text-teal-400,
+.theme-sand [class*="bg-slate-9"] .text-teal-500 {
+  color: #115e59 !important; /* teal-800 */
+}
+.theme-sand [class*="bg-slate-9"] .text-purple-400,
+.theme-sand [class*="bg-slate-9"] .text-purple-500 {
+  color: #6b21a8 !important; /* purple-800 */
+}
+.theme-sand [class*="bg-slate-9"] .text-red-400,
+.theme-sand [class*="bg-slate-9"] .text-red-500 {
+  color: #991b1b !important; /* red-800 */
+}
+.theme-sand [class*="bg-slate-9"] .text-amber-400,
+.theme-sand [class*="bg-slate-9"] .text-amber-500 {
+  color: #92400e !important; /* amber-800 */
+}
+
+.theme-sand [class*="bg-slate-9"] input,
+.theme-sand [class*="bg-slate-9"] select,
+.theme-sand [class*="bg-slate-9"] textarea {
+  background-color: #fffbeb !important;
+  border-color: #fcd34d !important;
+  color: #451a03 !important;
+}
+.theme-sand [class*="bg-slate-9"] input::placeholder,
+.theme-sand [class*="bg-slate-9"] textarea::placeholder {
+  color: #b45309 !important;
+  opacity: 0.6;
+}
+
